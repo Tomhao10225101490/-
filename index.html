@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>函数图像绘制器</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjs@14.0.1/lib/browser/math.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-text">
+        <h1>函数图像绘制器</h1>
+        <p>输入数学表达式，实时查看函数图像。变量请使用 <code>x</code>。</p>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="panel controls">
+        <label class="field">
+          <span class="field-label">函数 f(x) =</span>
+          <input id="function-input" type="text" value="sin(x)" spellcheck="false" autocomplete="off" />
+        </label>
+
+        <div class="range-row">
+          <label class="field compact">
+            <span class="field-label">x 最小值</span>
+            <input id="x-min" type="number" value="-10" step="0.5" />
+          </label>
+          <label class="field compact">
+            <span class="field-label">x 最大值</span>
+            <input id="x-max" type="number" value="10" step="0.5" />
+          </label>
+          <label class="field compact">
+            <span class="field-label">y 最小值</span>
+            <input id="y-min" type="number" value="-2" step="0.5" />
+          </label>
+          <label class="field compact">
+            <span class="field-label">y 最大值</span>
+            <input id="y-max" type="number" value="2" step="0.5" />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="plot-btn" type="button">绘制图像</button>
+          <button id="auto-fit-btn" type="button" class="secondary">自动适配 Y 轴</button>
+          <button id="reset-btn" type="button" class="secondary">重置视图</button>
+        </div>
+
+        <p id="error-msg" class="error" hidden></p>
+
+        <div class="examples">
+          <span class="examples-label">示例：</span>
+          <button type="button" class="chip" data-fn="sin(x)">sin(x)</button>
+          <button type="button" class="chip" data-fn="x^2">x²</button>
+          <button type="button" class="chip" data-fn="x^3 - 3*x">x³ - 3x</button>
+          <button type="button" class="chip" data-fn="1/x">1/x</button>
+          <button type="button" class="chip" data-fn="exp(-x^2)">e^(-x²)</button>
+          <button type="button" class="chip" data-fn="sin(x)/x">sin(x)/x</button>
+          <button type="button" class="chip" data-fn="sqrt(abs(x))">√|x|</button>
+        </div>
+
+        <details class="help">
+          <summary>支持的语法</summary>
+          <ul>
+            <li>四则运算：<code>+</code> <code>-</code> <code>*</code> <code>/</code></li>
+            <li>幂运算：<code>x^2</code>、<code>x^(1/2)</code></li>
+            <li>函数：<code>sin</code> <code>cos</code> <code>tan</code> <code>log</code> <code>exp</code> <code>sqrt</code> <code>abs</code></li>
+            <li>常数：<code>pi</code> <code>e</code></li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="panel graph-panel">
+        <div class="graph-header">
+          <span id="graph-title">f(x) = sin(x)</span>
+          <span id="cursor-info" class="cursor-info"></span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="graph-canvas" width="900" height="520" aria-label="函数图像"></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
